@@ -3,184 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aunshin Phone — a coach in your ear for hard calls</title>
-<meta name="description" content="Aunshin Phone is an AI call copilot that coaches you in real time through stressful phone calls — insurance disputes, medical bills, credit and banking, big-ticket repairs. Coach-only, trust-first, your audio stays on your phone.">
+<title>Aunshin — calm, trustworthy software for the moments that matter</title>
+<meta name="description" content="Aunshin builds AI products that hold you up when it counts — on the phone, in the books, and across commerce. From Joruva Industrial LLC.">
 <meta name="robots" content="index,follow">
-<!-- Open Graph -->
-<meta property="og:title" content="Aunshin Phone — a coach in your ear for hard calls">
-<meta property="og:description" content="An AI call copilot that coaches you in real time through the calls that rattle you. Coach-only. Trust-first. Your audio stays on your phone.">
+<meta property="og:title" content="Aunshin — calm, trustworthy software for the moments that matter">
+<meta property="og:description" content="AI products that hold you up when it counts — Aunshin Phone, Aunshin Books, and Aunshin Commerce.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://aunshin.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --peach:       #E1B482;
-    --peach-light: #EFD1AF;
-    --peach-2:     #D9A57E;
-    --peach-deep:  #A06343;
-    --twilight:    #18090A;
-    --twilight-2:  #2A1213;
-    --sodium:      #F2B86A;
-    --sodium-deep: #D89945;
-    --rule:        #BC8F6A;
-    --rule-d:      #5C392B;
-    --quiet:       #8A6B58;
-    --quiet-d:     #C99A78;
-    --paper:       #F4E9DA;
-    --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-body:   'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --max:         1120px;
-    --ease:        cubic-bezier(0.32, 0.08, 0.24, 1);
+    --peach:#E1B482; --peach-light:#EFD1AF; --peach-2:#D9A57E; --peach-deep:#A06343;
+    --twilight:#18090A; --twilight-2:#2A1213; --sodium:#F2B86A; --sodium-deep:#D89945;
+    --rule:#BC8F6A; --rule-d:#5C392B; --quiet:#8A6B58; --quiet-d:#C99A78; --paper:#F4E9DA;
+    --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+    --font-body:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --max:1120px; --ease:cubic-bezier(0.32,0.08,0.24,1);
   }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:var(--font-body); color:var(--twilight); background:var(--paper); line-height:1.65; letter-spacing:-0.005em; font-size:17px; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3 { font-family:var(--font-display); font-weight:600; letter-spacing:-0.035em; line-height:1.04; margin:0; }
+  p { margin:0 0 1.1em; }
+  a { color:inherit; }
+  .wrap { width:100%; max-width:var(--max); margin:0 auto; padding:0 28px; }
+  .eyebrow { font-family:var(--font-body); font-weight:600; font-size:12.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--sodium-deep); }
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    font-family: var(--font-body);
-    color: var(--twilight);
-    background: var(--paper);
-    line-height: 1.65;
-    letter-spacing: -0.005em;
-    font-size: 17px;
-    -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; margin: 0; }
-  p { margin: 0 0 1.1em; }
-  a { color: inherit; }
-  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-  .eyebrow {
-    font-family: var(--font-body);
-    font-weight: 600; font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--sodium-deep);
-  }
+  .mark { background:var(--twilight); position:relative; display:inline-block; border-radius:14%; }
+  .mark::before { content:""; position:absolute; top:42%; left:50%; width:18.75%; aspect-ratio:1; border-radius:50%; background:var(--sodium); transform:translate(-50%,-50%); }
+  .mark::after { content:""; position:absolute; top:68%; left:50%; width:58%; height:1.5%; min-height:1px; background:var(--peach); opacity:0.75; transform:translateX(-50%); }
+  .mark--glow::before { box-shadow:0 0 22px rgba(242,184,106,0.55); animation:pulse 2600ms var(--ease) infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
+  @media (prefers-reduced-motion:reduce) { .mark--glow::before { animation:none; } html { scroll-behavior:auto; } }
 
-  /* ---- Horizon mark ---- */
-  .mark { background: var(--twilight); position: relative; display: inline-block; border-radius: 14%; }
-  .mark::before {
-    content: ""; position: absolute; top: 42%; left: 50%; width: 18.75%; aspect-ratio: 1;
-    border-radius: 50%; background: var(--sodium); transform: translate(-50%, -50%);
-  }
-  .mark::after {
-    content: ""; position: absolute; top: 68%; left: 50%; width: 58%; height: 1.5%; min-height: 1px;
-    background: var(--peach); opacity: 0.75; transform: translateX(-50%);
-  }
-  .mark--glow::before { box-shadow: 0 0 22px rgba(242,184,106,0.55); animation: pulse 2600ms var(--ease) infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-  @media (prefers-reduced-motion: reduce) { .mark--glow::before { animation: none; } html { scroll-behavior: auto; } }
+  header { position:sticky; top:0; z-index:20; background:rgba(244,233,218,0.82); backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--rule); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; }
+  .brand .mark { width:26px; height:26px; }
+  .brand .name { font-weight:700; letter-spacing:0.18em; font-size:15px; color:var(--twilight); }
+  .nav .links { display:flex; align-items:center; gap:22px; }
+  .nav .links a { text-decoration:none; font-weight:500; font-size:14px; color:var(--quiet); }
+  .nav .links a:hover { color:var(--twilight); }
 
-  /* ---- Header ---- */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(244,233,218,0.82); backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand .mark { width: 26px; height: 26px; }
-  .brand .name { font-weight: 700; letter-spacing: 0.18em; font-size: 15px; color: var(--twilight); }
-  .brand .sub { color: var(--quiet); font-weight: 500; letter-spacing: 0.04em; font-size: 13px; }
-  .nav a.cta {
-    text-decoration: none; font-weight: 600; font-size: 14px;
-    color: var(--twilight); border: 1px solid var(--twilight); padding: 8px 16px; border-radius: 2px;
-    transition: background var(--ease) 160ms, color var(--ease) 160ms;
-  }
-  .nav a.cta:hover { background: var(--twilight); color: var(--peach-light); }
+  .hero { background:var(--twilight); color:var(--peach-light); position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:0; background:radial-gradient(120% 80% at 50% -10%, rgba(242,184,106,0.16), transparent 60%), radial-gradient(80% 60% at 85% 110%, rgba(217,165,126,0.10), transparent 60%); pointer-events:none; }
+  .hero .wrap { position:relative; padding-top:104px; padding-bottom:104px; text-align:center; }
+  .hero .mark { width:60px; height:60px; margin-bottom:30px; }
+  .hero h1 { color:var(--peach-light); font-size:clamp(2.6rem,6.4vw,4.6rem); max-width:16ch; margin:0 auto 22px; }
+  .hero .lede { font-size:clamp(1.05rem,2vw,1.32rem); color:var(--quiet-d); max-width:52ch; margin:0 auto 26px; line-height:1.55; }
+  .hero .tagline { font-family:var(--font-display); font-style:italic; font-weight:400; color:var(--sodium); font-size:1.08rem; letter-spacing:-0.01em; display:inline-flex; align-items:center; gap:12px; }
+  .hero .tagline .dot { width:7px; height:7px; border-radius:50%; background:var(--sodium); box-shadow:0 0 12px var(--sodium); animation:pulse 2600ms var(--ease) infinite; }
 
-  /* ---- Hero (twilight) ---- */
-  .hero { background: var(--twilight); color: var(--peach-light); position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(120% 80% at 50% -10%, rgba(242,184,106,0.16), transparent 60%),
-      radial-gradient(80% 60% at 85% 110%, rgba(217,165,126,0.10), transparent 60%);
-    pointer-events: none;
-  }
-  .hero .wrap { position: relative; padding-top: 92px; padding-bottom: 96px; }
-  .hero .mark { width: 56px; height: 56px; margin-bottom: 30px; }
-  .hero h1 {
-    color: var(--peach-light);
-    font-size: clamp(2.5rem, 6.2vw, 4.4rem);
-    max-width: 16ch;
-    margin-bottom: 22px;
-  }
-  .hero .lede {
-    font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--quiet-d); max-width: 46ch; margin-bottom: 26px;
-    line-height: 1.55;
-  }
-  .hero .tagline {
-    font-family: var(--font-display); font-style: italic; font-weight: 400;
-    color: var(--sodium); font-size: 1.05rem; letter-spacing: -0.01em;
-    display: inline-flex; align-items: center; gap: 12px;
-  }
-  .hero .tagline .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sodium); box-shadow: 0 0 12px var(--sodium); animation: pulse 2600ms var(--ease) infinite; }
+  section { padding:84px 0; }
+  .section-head { text-align:center; max-width:46ch; margin:0 auto 8px; }
+  .section-head h2 { font-size:clamp(1.8rem,3.6vw,2.5rem); }
+  .section-head .lead { color:var(--quiet); font-size:1.12rem; margin-top:12px; }
 
-  /* ---- Section scaffolding ---- */
-  section { padding: 84px 0; }
-  .section-head { max-width: 30ch; margin-bottom: 14px; }
-  .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-  .lead { font-size: 1.18rem; color: var(--quiet); max-width: 56ch; }
-  .twilight { background: var(--twilight); color: var(--peach-light); }
-  .twilight .lead { color: var(--quiet-d); }
-  .twilight .eyebrow { color: var(--sodium); }
+  .products { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+  .product { display:flex; flex-direction:column; background:#fff; border:1px solid var(--rule); border-radius:6px; padding:32px 30px 30px; text-decoration:none; color:inherit; transition:transform var(--ease) 200ms, box-shadow var(--ease) 200ms; }
+  .product:hover { transform:translateY(-4px); box-shadow:0 18px 46px -20px rgba(24,9,10,0.30); }
+  .product .ico { width:36px; height:36px; border-radius:14%; margin-bottom:20px; }
+  .product .kicker { font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--sodium-deep); margin-bottom:8px; }
+  .product h3 { font-size:1.5rem; margin-bottom:10px; }
+  .product p { color:var(--quiet); font-size:1.02rem; flex:1; margin-bottom:18px; }
+  .product .go { font-weight:600; font-size:14px; color:var(--peach-deep); }
+  .product.soon { background:linear-gradient(180deg, #fff, #faf1e3); }
+  .product.soon .badge { align-self:flex-start; font-size:11.5px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--quiet); border:1px solid var(--rule); border-radius:999px; padding:4px 12px; }
 
-  /* ---- "What it is" two-column ---- */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-  .split .big {
-    font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.1rem);
-    line-height: 1.18; letter-spacing: -0.025em;
-  }
-  .split p { font-size: 1.08rem; }
-  .split .quiet { color: var(--quiet); }
+  footer { background:var(--twilight); color:var(--quiet-d); padding:64px 0 56px; border-top:1px solid var(--rule-d); }
+  .foot-top { display:flex; align-items:center; gap:13px; margin-bottom:22px; }
+  .foot-top .mark { width:30px; height:30px; }
+  .foot-top .name { font-weight:700; letter-spacing:0.18em; color:var(--peach-light); font-size:16px; }
+  footer .note { max-width:60ch; font-size:0.96rem; line-height:1.6; margin-bottom:22px; }
+  footer a { color:var(--sodium); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+  .foot-links { display:flex; gap:22px; flex-wrap:wrap; margin-bottom:22px; font-size:0.95rem; }
+  .foot-meta { font-size:0.82rem; color:var(--rule); border-top:1px solid var(--rule-d); padding-top:22px; display:flex; gap:22px; flex-wrap:wrap; }
 
-  /* ---- Use case cards ---- */
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
-  .card {
-    background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 28px 28px 30px;
-    transition: transform var(--ease) 200ms, box-shadow var(--ease) 200ms;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 40px -18px rgba(24,9,10,0.28); }
-  .card .ico { width: 30px; height: 30px; border-radius: 14%; margin-bottom: 18px; }
-  .card h3 { font-size: 1.32rem; margin-bottom: 9px; }
-  .card p { color: var(--quiet); font-size: 1.0rem; margin: 0; }
-
-  /* ---- How it works ---- */
-  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 44px; }
-  .step { position: relative; padding-top: 18px; border-top: 2px solid var(--rule-d); }
-  .twilight .step { border-top-color: var(--rule-d); }
-  .step .n {
-    font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--sodium);
-    letter-spacing: 0.04em;
-  }
-  .step h3 { font-size: 1.3rem; margin: 8px 0 10px; color: var(--peach-light); }
-  .step p { color: var(--quiet-d); font-size: 1.02rem; margin: 0; }
-
-  /* ---- Trust list ---- */
-  .trust { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 56px; }
-  .trust .item { padding-left: 22px; border-left: 2px solid var(--sodium); }
-  .trust h3 { font-size: 1.22rem; margin-bottom: 8px; }
-  .trust p { color: var(--quiet); font-size: 1.0rem; margin: 0; }
-  .twilight .trust p { color: var(--quiet-d); }
-
-  /* ---- Footer ---- */
-  footer { background: var(--twilight); color: var(--quiet-d); padding: 64px 0 56px; border-top: 1px solid var(--rule-d); }
-  .foot-top { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
-  .foot-top .mark { width: 30px; height: 30px; }
-  .foot-top .name { font-weight: 700; letter-spacing: 0.18em; color: var(--peach-light); font-size: 16px; }
-  footer .note { max-width: 60ch; font-size: 0.96rem; line-height: 1.6; margin-bottom: 22px; }
-  footer a { color: var(--sodium); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .foot-meta { font-size: 0.82rem; color: var(--rule); border-top: 1px solid var(--rule-d); padding-top: 22px; display: flex; gap: 22px; flex-wrap: wrap; }
-
-  /* ---- Responsive ---- */
-  @media (max-width: 820px) {
-    .split { grid-template-columns: 1fr; gap: 28px; }
-    .grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; gap: 26px; }
-    .trust { grid-template-columns: 1fr; gap: 26px; }
-    section { padding: 64px 0; }
-    .nav .brand .sub { display: none; }
+  @media (max-width:820px) {
+    .products { grid-template-columns:1fr; }
+    section { padding:60px 0; }
+    .nav .links a { font-size:13px; }
   }
 </style>
 </head>
@@ -188,11 +93,16 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
+    <a class="brand" href="/">
       <span class="mark"></span>
-      <span><span class="name">AUNSHIN</span> <span class="sub">Phone</span></span>
+      <span class="name">AUNSHIN</span>
     </a>
-    <a class="cta" href="#contact">Get in touch</a>
+    <div class="links">
+      <a href="/phone/">Phone</a>
+      <a href="/books/">Books</a>
+      <a href="/commerce/">Commerce</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
   </div>
 </header>
 
@@ -202,124 +112,48 @@
   <section class="hero">
     <div class="wrap">
       <span class="mark mark--glow" aria-hidden="true"></span>
-      <span class="eyebrow" style="display:block;margin-bottom:18px;">Aunshin Phone</span>
-      <h1>A coach in your ear for the calls that rattle you.</h1>
-      <p class="lede">A denied claim. A surprise medical bill. The contractor who keeps talking over you. Aunshin Phone listens to your side of the call and feeds you the right thing to say, in the moment — so you walk in prepared and hang up with what you came for.</p>
+      <h1>Software that holds you up when it counts.</h1>
+      <p class="lede">Aunshin builds AI products for the moments that actually matter — a hard phone call, a set of books that has to be right, a business to run. Calm, trustworthy, and built so the words and the code agree.</p>
       <span class="tagline"><span class="dot" aria-hidden="true"></span>Above the weather. The system holds you up.</span>
     </div>
   </section>
 
-  <!-- WHAT IT IS -->
-  <section>
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">What it is</span>
-        <p class="big" style="margin-top:14px;">It's a copilot, not an autopilot. You stay on the call — Aunshin is the calm voice in your ear that knows what was just said and what to ask for next.</p>
-      </div>
-      <div>
-        <p>Most of us only make these calls a few times in our lives. The person on the other end makes them all day, with a script built to wear you down. That asymmetry is the whole problem — and it's the thing Aunshin is built to close.</p>
-        <p class="quiet">It never takes the call over, never speaks for you, and never negotiates on your behalf. It just makes you better at the call you're already on — clearer about what matters, steadier when it gets tense, and sure of the next ask.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- USE CASES -->
-  <section style="padding-top:8px;">
+  <!-- PRODUCTS -->
+  <section id="products">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Where it helps</span></div>
-      <h2 style="max-width:18ch;">The calls where being prepared changes the outcome.</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="ico mark" aria-hidden="true"></span>
-          <h3>Insurance disputes</h3>
-          <p>A claim gets denied and the letter is three pages of codes. Aunshin helps you find the reason that actually matters and the words that get it reopened.</p>
-        </div>
-        <div class="card">
-          <span class="ico mark" aria-hidden="true"></span>
-          <h3>Medical bills</h3>
-          <p>A bill shows up that doesn't match what you were told. Aunshin keeps the timeline straight and helps you ask for the itemization, the correction, the right person.</p>
-        </div>
-        <div class="card">
-          <span class="ico mark" aria-hidden="true"></span>
-          <h3>Credit &amp; banking</h3>
-          <p>A fee, a hold, a charge you didn't make. Aunshin helps you stay on point and ask precisely, when the script is designed to make you give up.</p>
-        </div>
-        <div class="card">
-          <span class="ico mark" aria-hidden="true"></span>
-          <h3>Big-ticket home repairs</h3>
-          <p>Thousands of dollars and a contractor talking fast. Aunshin helps you hold the line on scope, price, and what was actually promised.</p>
-        </div>
+      <div class="section-head">
+        <span class="eyebrow">The products</span>
+        <h2 style="margin-top:10px;">One family. Built on the same promise.</h2>
+        <p class="lead">Every Aunshin product touches something people can't afford to get wrong — their health, their money, their business. We design the data rules before the features.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="twilight">
-    <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2 style="color:var(--peach-light);max-width:20ch;margin-top:12px;">Quiet help while you talk. A clean record after.</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="n">01</span>
-          <h3>You make the call</h3>
-          <p>A normal phone call, on your phone, in your own voice. Nothing about it feels different to the person on the other end.</p>
-        </div>
-        <div class="step">
-          <span class="n">02</span>
-          <h3>Aunshin listens — to your side, on your device</h3>
-          <p>Your half of the conversation is transcribed on the phone itself. We move only the text we need to coach you, never your recorded voice.</p>
-        </div>
-        <div class="step">
-          <span class="n">03</span>
-          <h3>It coaches you, live</h3>
-          <p>Specific, low-key suggestions as the call unfolds. Afterward, a plain-language summary — and, if you want it, a draft appeal letter.</p>
-        </div>
+      <div class="products">
+
+        <a class="product" href="/phone/">
+          <span class="ico mark" aria-hidden="true"></span>
+          <span class="kicker">Aunshin Phone</span>
+          <h3>A coach in your ear for hard calls.</h3>
+          <p>An AI copilot that coaches you in real time through the calls that rattle you — insurance disputes, medical bills, credit and banking, big-ticket repairs. Coach-only, and your audio stays on your phone.</p>
+          <span class="go">Explore Aunshin Phone →</span>
+        </a>
+
+        <a class="product" href="/books/">
+          <span class="ico mark" aria-hidden="true"></span>
+          <span class="kicker">Aunshin Books</span>
+          <h3>The OS for the outsourced accounting firm.</h3>
+          <p>Multi-entity consolidation, multi-dimensional reporting, bank feeds, and human-gated AI on an append-only ledger — one system that runs the books for every client and every entity.</p>
+          <span class="go">Explore Aunshin Books →</span>
+        </a>
+
+        <a class="product soon" href="/commerce/" id="commerce">
+          <span class="ico mark" aria-hidden="true" style="opacity:0.55;"></span>
+          <span class="kicker">Aunshin Commerce</span>
+          <h3>Commerce that runs itself.</h3>
+          <p>A productized platform for running modern storefronts end to end — built on the same trust-first foundation as the rest of Aunshin.</p>
+          <span class="badge">Coming soon</span>
+        </a>
+
       </div>
-    </div>
-  </section>
-
-  <!-- TRUST -->
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Why you can trust it</span>
-      <h2 style="max-width:20ch;margin-top:12px;">Built trust-first, on purpose.</h2>
-      <p class="lead" style="margin-top:16px;">This product touches people's health and money at their most stressed. We designed the data rules before we designed the features — and we won't ship anything that breaks them.</p>
-      <div class="trust">
-        <div class="item">
-          <h3>Coach-only</h3>
-          <p>We never record the other party for you, place calls on your behalf, or negotiate for you. You stay in control of your own call.</p>
-        </div>
-        <div class="item">
-          <h3>Your audio stays on your phone</h3>
-          <p>Your side of the call is transcribed on-device. The only thing that leaves is the text needed to coach you — never your voice.</p>
-        </div>
-        <div class="item">
-          <h3>We don't sell your data. Ever.</h3>
-          <p>No advertising, no data brokers, no tracking or analytics SDKs in the app — not now, not later. The free tier keeps nothing at all.</p>
-        </div>
-        <div class="item">
-          <h3>Sensitive by default</h3>
-          <p>Everything we do keep is encrypted and isolated to you. Before any real call runs through an AI, we require zero data retention and a health-data agreement from our model providers — no retention, no training on your conversations.</p>
-        </div>
-        <div class="item">
-          <h3>The marketing is the promise</h3>
-          <p>Every privacy claim on this page is reviewed against the actual data flow. The words and the code have to agree — that's a rule, not a preference.</p>
-        </div>
-        <div class="item">
-          <h3>No outcome we can't honor</h3>
-          <p>Aunshin helps you make a better case. We don't promise a result we don't control — just that you'll walk in far better prepared than you would alone.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="twilight" id="contact" style="padding-bottom:90px;">
-    <div class="wrap" style="text-align:center;">
-      <span class="mark mark--glow" aria-hidden="true" style="width:46px;height:46px;display:inline-block;margin-bottom:22px;"></span>
-      <h2 style="color:var(--peach-light);max-width:24ch;margin:0 auto 16px;">Aunshin Phone is in active development.</h2>
-      <p class="lead" style="color:var(--quiet-d);margin:0 auto 26px;max-width:50ch;">If you're a partner, provider, or just want to follow along, reach out — we'd like to hear from you.</p>
-      <a class="cta" href="mailto:info@aunshin.com?subject=Aunshin%20Phone" style="display:inline-block;text-decoration:none;font-weight:600;color:var(--twilight);background:var(--sodium);border:1px solid var(--sodium);padding:13px 26px;border-radius:2px;">info@aunshin.com</a>
     </div>
   </section>
 
@@ -331,11 +165,17 @@
       <span class="mark"></span>
       <span class="name">AUNSHIN</span>
     </div>
-    <p class="note">Aunshin Phone is an AI call copilot that coaches people in real time through stressful phone calls. It is a product in active development; this page is an early reference for what we're building and how we're building it.</p>
+    <p class="note">Aunshin builds AI products that hold people up in the moments that matter — on the phone, in the books, and across commerce. Aunshin is the brand of Joruva Industrial LLC.</p>
+    <div class="foot-links">
+      <a href="/phone/">Aunshin Phone</a>
+      <a href="/books/">Aunshin Books</a>
+      <a href="/commerce/">Aunshin Commerce</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:info@aunshin.com">Contact</a>
+    </div>
     <div class="foot-meta">
       <span>Joruva Industrial LLC DBA Aunshin</span>
       <span>Scottsdale, AZ</span>
-      <span><a href="mailto:info@aunshin.com">info@aunshin.com</a></span>
       <span>© 2026 Joruva Industrial LLC</span>
     </div>
   </div>
