@@ -3,80 +3,397 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aunshin Commerce — coming soon</title>
-<meta name="description" content="Aunshin Commerce is a productized platform for running modern storefronts end to end. Coming soon, from Joruva Industrial LLC DBA Aunshin.">
+<title>Aunshin Commerce — the storefront platform that runs and watches itself</title>
+<meta name="description" content="Aunshin Commerce is a multi-tenant e-commerce platform: your own WooCommerce storefront, your own domain, your own payment account — provisioned, deployed, and monitored by a system built to replace a stack of paid plugins and manual maintenance.">
 <meta name="robots" content="index,follow">
+<meta property="og:title" content="Aunshin Commerce — the storefront platform that runs and watches itself">
+<meta property="og:description" content="Your own WooCommerce storefront, your own domain, your own payment account — provisioned, deployed, and monitored end to end. Built-in tax, checkout, B2B accounts, and reorder subscriptions replace the plugins most stores stitch together separately.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://aunshin.com/commerce/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --peach:#F6F8FB; --peach-light:#F6F8FB; --peach-deep:#DB8C40;
-    --twilight:#1E232B; --sodium:#F2A65C; --sodium-deep:#DB8C40;
-    --rule:#E6E9EE; --rule-d:#2F3742; --quiet:#5A6472; --quiet-d:#9AA4B2; --paper:#F6F8FB;
-    --font-display:'Outfit',system-ui,-apple-system,sans-serif; --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
-    --max:1120px; --ease:cubic-bezier(0.32,0.08,0.24,1);
+    --peach:       #F6F8FB;
+    --peach-light: #F6F8FB;
+    --peach-2:     #EEF1F6;
+    --peach-deep:  #DB8C40;
+    --twilight:    #1E232B;
+    --twilight-2:  #262C36;
+    --sodium:      #F2A65C;
+    --sodium-deep: #DB8C40;
+    --rule:        #E6E9EE;
+    --rule-d:      #2F3742;
+    --quiet:       #5A6472;
+    --quiet-d:     #9AA4B2;
+    --paper:       #F6F8FB;
+    --font-display:'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body:   'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --max:         1120px;
+    --ease:        cubic-bezier(0.32, 0.08, 0.24, 1);
   }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:var(--font-body); color:var(--peach-light); background:var(--twilight); line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
-  h1 { font-family:var(--font-display); font-weight:600; letter-spacing:-0.035em; line-height:1.05; margin:0 0 20px; color:var(--peach-light); font-size:clamp(2.4rem,6vw,4rem); max-width:18ch; }
-  p { margin:0 0 1.1em; }
-  a { color:inherit; }
-  .wrap { width:100%; max-width:var(--max); margin:0 auto; padding:0 28px; }
-  .eyebrow { font-weight:600; font-size:12.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--sodium); }
-  .mark { background:#000; position:relative; display:inline-block; border-radius:14%; }
-  .mark::before { content:""; position:absolute; top:42%; left:50%; width:18.75%; aspect-ratio:1; border-radius:50%; background:var(--sodium); transform:translate(-50%,-50%); box-shadow:0 0 22px rgba(242,166,92,0.55); animation:pulse 2600ms var(--ease) infinite; }
-  .mark::after { content:""; position:absolute; top:68%; left:50%; width:58%; height:1.5%; min-height:1px; background:var(--peach); opacity:0.75; transform:translateX(-50%); }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
-  @media (prefers-reduced-motion:reduce) { .mark::before { animation:none; } }
-  header { border-bottom:1px solid var(--rule-d); }
-  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; }
-  .brand .mark { width:26px; height:26px; }
-  .brand .name { font-weight:700; letter-spacing:0.18em; font-size:15px; color:var(--peach-light); }
-  .nav a.back { text-decoration:none; font-weight:500; font-size:14px; color:var(--quiet-d); }
-  .nav a.back:hover { color:var(--peach-light); }
-  main { flex:1; display:flex; align-items:center; position:relative; overflow:hidden; padding:80px 0; }
-  main::before { content:""; position:absolute; inset:0; background:radial-gradient(120% 80% at 50% -10%, rgba(242,166,92,0.16), transparent 60%); pointer-events:none; }
-  .hero { position:relative; max-width:60ch; }
-  .hero .mark { width:60px; height:60px; margin-bottom:30px; }
-  .badge { display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--twilight); background:var(--sodium); border-radius:999px; padding:5px 14px; margin-bottom:26px; }
-  .lede { font-size:clamp(1.05rem,2vw,1.3rem); color:var(--quiet-d); max-width:50ch; line-height:1.55; }
-  .cta { display:inline-block; text-decoration:none; font-weight:600; font-size:14px; color:var(--twilight); background:var(--sodium); border:1px solid var(--sodium); padding:13px 26px; border-radius:2px; margin-top:8px; }
-  footer { color:var(--quiet-d); padding:36px 0; border-top:1px solid var(--rule-d); font-size:0.85rem; }
-  .foot-links { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:14px; }
-  footer a { color:var(--sodium); text-decoration:none; }
-  .foot-meta { color:var(--rule); display:flex; gap:20px; flex-wrap:wrap; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--font-body); color: var(--twilight); background: var(--paper);
+    line-height: 1.65; letter-spacing: -0.005em; font-size: 17px; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; margin: 0; }
+  p { margin: 0 0 1.1em; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sodium-deep); }
+
+  .mark { background: var(--twilight); position: relative; display: inline-block; border-radius: 14%; }
+  .mark::before { content: ""; position: absolute; top: 42%; left: 50%; width: 18.75%; aspect-ratio: 1; border-radius: 50%; background: var(--sodium); transform: translate(-50%, -50%); }
+  .mark::after { content: ""; position: absolute; top: 68%; left: 50%; width: 58%; height: 1.5%; min-height: 1px; background: var(--peach); opacity: 0.75; transform: translateX(-50%); }
+  .mark--glow::before { box-shadow: 0 0 22px rgba(242,166,92,0.55); animation: pulse 2600ms var(--ease) infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) { .mark--glow::before { animation: none; } html { scroll-behavior: auto; } }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(246,248,251,0.82); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--rule); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand .mark { width: 26px; height: 26px; }
+  .brand .name { font-weight: 700; letter-spacing: 0.18em; font-size: 15px; color: var(--twilight); }
+  .brand .sub { color: var(--quiet); font-weight: 500; letter-spacing: 0.04em; font-size: 13px; }
+  .nav .links { display: flex; align-items: center; gap: 22px; }
+  .nav .links a.txt { text-decoration: none; font-weight: 500; font-size: 14px; color: var(--quiet); }
+  .nav .links a.txt:hover { color: var(--twilight); }
+  .nav a.cta { text-decoration: none; font-weight: 600; font-size: 14px; color: var(--twilight); border: 1px solid var(--twilight); padding: 8px 16px; border-radius: 2px; transition: background var(--ease) 160ms, color var(--ease) 160ms; }
+  .nav a.cta:hover { background: var(--twilight); color: var(--peach-light); }
+
+  .hero { background: var(--twilight); color: var(--peach-light); position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% -10%, rgba(242,166,92,0.16), transparent 60%), radial-gradient(80% 60% at 85% 110%, rgba(154,164,178,0.10), transparent 60%); pointer-events: none; }
+  .hero .wrap { position: relative; padding-top: 92px; padding-bottom: 96px; }
+  .hero .mark { width: 56px; height: 56px; margin-bottom: 30px; }
+  .hero h1 { color: var(--peach-light); font-size: clamp(2.5rem, 6.2vw, 4.4rem); max-width: 17ch; margin-bottom: 22px; }
+  .hero .lede { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--quiet-d); max-width: 52ch; margin-bottom: 26px; line-height: 1.55; }
+  .hero .tagline { font-family: var(--font-display); font-style: italic; font-weight: 400; color: var(--sodium); font-size: 1.05rem; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 12px; }
+  .hero .tagline .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sodium); box-shadow: 0 0 12px var(--sodium); animation: pulse 2600ms var(--ease) infinite; }
+
+  section { padding: 84px 0; }
+  .section-head { max-width: 30ch; margin-bottom: 14px; }
+  .lead { font-size: 1.18rem; color: var(--quiet); max-width: 58ch; }
+  .twilight { background: var(--twilight); color: var(--peach-light); }
+  .twilight .lead { color: var(--quiet-d); }
+  .twilight .eyebrow { color: var(--sodium); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .split .big { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.18; letter-spacing: -0.025em; }
+  .split p { font-size: 1.08rem; }
+  .split .quiet { color: var(--quiet); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
+  .card { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 28px 28px 30px; transition: transform var(--ease) 200ms, box-shadow var(--ease) 200ms; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 40px -18px rgba(30,35,43,0.28); }
+  .card .ico { width: 30px; height: 30px; border-radius: 14%; margin-bottom: 18px; }
+  .card h3 { font-size: 1.32rem; margin-bottom: 9px; }
+  .card p { color: var(--quiet); font-size: 1.0rem; margin: 0; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 44px; }
+  .step { position: relative; padding-top: 18px; border-top: 2px solid var(--rule-d); }
+  .step .n { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--sodium); letter-spacing: 0.04em; }
+  .step h3 { font-size: 1.3rem; margin: 8px 0 10px; color: var(--peach-light); }
+  .step p { color: var(--quiet-d); font-size: 1.02rem; margin: 0; }
+
+  .trust { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 56px; }
+  .trust .item { padding-left: 22px; border-left: 2px solid var(--sodium); }
+  .trust h3 { font-size: 1.22rem; margin-bottom: 8px; }
+  .trust p { color: var(--quiet); font-size: 1.0rem; margin: 0; }
+  .twilight .trust p { color: var(--quiet-d); }
+
+  .replaces { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .replaces span { font-size: 0.86rem; font-weight: 500; color: var(--quiet); background: var(--peach-2); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; }
+
+  .pricing { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .ptier { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 30px 26px; display: flex; flex-direction: column; }
+  .ptier.feat { border-color: var(--sodium); box-shadow: 0 0 0 1px var(--sodium), 0 14px 40px -18px rgba(30,35,43,0.28); position: relative; }
+  .pflag { position: absolute; top: -13px; left: 26px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--twilight); background: var(--sodium); padding: 4px 12px; border-radius: 999px; }
+  .pname { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; }
+  .pband { color: var(--quiet); font-size: 0.92rem; margin-top: 4px; }
+  .pprice { margin-top: 18px; display: flex; align-items: baseline; gap: 4px; }
+  .pprice .amt { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; letter-spacing: -0.02em; }
+  .pprice .per { color: var(--quiet); font-size: 0.95rem; }
+  .psetup { margin-top: 4px; font-size: 0.92rem; color: var(--quiet); }
+  .psetup b { color: var(--twilight); font-weight: 600; }
+  .pfeat { list-style: none; margin: 20px 0 0; padding: 0; font-size: 0.95rem; color: var(--quiet); display: flex; flex-direction: column; gap: 10px; }
+  .pfeat li { padding-left: 20px; position: relative; }
+  .pfeat li::before { content: "+"; position: absolute; left: 0; color: var(--sodium-deep); font-weight: 700; }
+  .pterms { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pterms li { padding-left: 20px; position: relative; font-size: 0.98rem; }
+  .pterms li::before { content: "+"; position: absolute; left: 0; color: var(--sodium-deep); font-weight: 700; }
+  .pterms b { font-weight: 600; }
+
+  footer { background: var(--twilight); color: var(--quiet-d); padding: 64px 0 56px; border-top: 1px solid var(--rule-d); }
+  .foot-top { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
+  .foot-top .mark { width: 30px; height: 30px; }
+  .foot-top .name { font-weight: 700; letter-spacing: 0.18em; color: var(--peach-light); font-size: 16px; }
+  footer .note { max-width: 62ch; font-size: 0.96rem; line-height: 1.6; margin-bottom: 22px; }
+  footer a { color: var(--sodium); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 22px; font-size: 0.95rem; }
+  .foot-meta { font-size: 0.82rem; color: var(--rule); border-top: 1px solid var(--rule-d); padding-top: 22px; display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .split { grid-template-columns: 1fr; gap: 28px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 26px; }
+    .trust { grid-template-columns: 1fr; gap: 26px; }
+    .pricing { grid-template-columns: 1fr; }
+    .pterms { grid-template-columns: 1fr; gap: 14px; }
+    section { padding: 64px 0; }
+    .nav .brand .sub { display: none; }
+    .nav .links a.txt { display: none; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><span class="mark"></span><span class="name">AUNSHIN</span></a>
-    <a class="back" href="/">← All products</a>
+    <a class="brand" href="/">
+      <span class="mark"></span>
+      <span><span class="name">AUNSHIN</span> <span class="sub">Commerce</span></span>
+    </a>
+    <div class="links">
+      <a class="txt" href="#what">What it is</a>
+      <a class="txt" href="#how">How it works</a>
+      <a class="txt" href="#pricing">Pricing</a>
+      <a class="cta" href="#access">Request access</a>
+    </div>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-    <div class="hero">
-      <span class="mark" aria-hidden="true"></span>
-      <div><span class="badge">Coming soon</span></div>
-      <span class="eyebrow">Aunshin Commerce</span>
-      <h1 style="margin-top:14px;">Commerce that runs itself.</h1>
-      <p class="lede">A productized platform for running modern storefronts end to end — built on the same trust-first foundation as the rest of Aunshin. We're building it now.</p>
-      <a class="cta" href="mailto:info@aunshin.com?subject=Aunshin%20Commerce">Get in touch</a>
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="mark mark--glow" aria-hidden="true"></span>
+      <span class="eyebrow" style="display:block;margin-bottom:18px;">Aunshin Commerce</span>
+      <h1>A storefront that runs itself — with a person behind it.</h1>
+      <p class="lede">Aunshin Commerce provisions a real WooCommerce store on its own domain, deploys it through a verified pipeline, and stands watch over the things that actually stop a customer from checking out. The bigger your store gets, the more of that watching comes with an actual person attached — not just an automated check.</p>
+      <span class="tagline"><span class="dot" aria-hidden="true"></span>Above the weather. The system holds you up.</span>
     </div>
-  </div>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section id="what">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">What it is</span>
+        <p class="big" style="margin-top:14px;">Aunshin Commerce is a multi-tenant platform that runs a real store for you — your own domain, your own hosting, your own payment account — built to replace the pile of separately-billed plugins most storefronts end up stitching together.</p>
+      </div>
+      <div>
+        <p>A typical small store accumulates a tax calculator, a checkout upgrade, a shipment-tracking add-on, and a subscriptions plugin — each with its own bill, its own login, and its own way of quietly breaking. Aunshin Commerce builds those capabilities directly into the platform instead, so they ship, update, and get monitored as one system rather than four unrelated ones.</p>
+        <p class="quiet">Every deploy is verified against the live store before it's called done, and a standing set of automated checks watches the customer-facing path — can they browse, add to cart, and pay — around the clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section style="padding-top:8px;">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What it does</span></div>
+      <h2 style="max-width:24ch;font-size:clamp(1.8rem,3.6vw,2.6rem);">Built around what actually keeps a store selling.</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="ico mark" aria-hidden="true"></span>
+          <h3>Deploys that verify themselves</h3>
+          <p>Every code and theme change ships through a CI pipeline that purges caches and confirms the new build is actually live on the store before it's called done — not a plugin update and a hope.</p>
+        </div>
+        <div class="card">
+          <span class="ico mark" aria-hidden="true"></span>
+          <h3>Standing health monitoring</h3>
+          <p>Nearly twenty automated checks watch the path a customer takes to buy — pages load, the cart works, checkout completes, tax and email are configured — with automatic fixes where a fix is safe to apply.</p>
+        </div>
+        <div class="card">
+          <span class="ico mark" aria-hidden="true"></span>
+          <h3>Self-service B2B accounts</h3>
+          <p>Trade customers sign up, submit a resale or tax-exemption certificate, and get exempt pricing once approved — plus a saved reorder list for the items they buy again and again.</p>
+        </div>
+        <div class="card">
+          <span class="ico mark" aria-hidden="true"></span>
+          <h3>Built-in, not bolted on</h3>
+          <p>Tax calculation, a modern checkout, shipment tracking, and reorder subscriptions come standard with the platform — the capabilities you'd otherwise buy, license, and maintain separately.</p>
+        </div>
+      </div>
+      <div class="replaces">
+        <span>Replaces a tax plugin</span>
+        <span>Replaces a checkout upgrade</span>
+        <span>Replaces a shipment-tracking add-on</span>
+        <span>Replaces a subscriptions plugin</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="twilight" id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 style="color:var(--peach-light);max-width:22ch;margin-top:12px;font-size:clamp(1.8rem,3.6vw,2.6rem);">You bring the brand. The platform builds the store.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>Sign the engagement</h3>
+          <p>Your domain, your brand, and your starting catalog are all the platform needs to begin.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>We provision the store</h3>
+          <p>Hosting, domain, payment account, tax, and shipping are wired up by the platform itself — a repeatable process, not a one-off checklist someone can skip a step on.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>Go live once health checks are green</h3>
+          <p>The store doesn't launch until an automated check confirms a real customer can browse, add to cart, and pay — not just that the plugins are installed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT RUNS UNDER THE HOOD -->
+  <section id="stack">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">What runs under the hood</span>
+        <p class="big" style="margin-top:14px;">Real infrastructure, not a walled-garden builder — your store is a real WooCommerce install you could, in principle, walk away with.</p>
+      </div>
+      <div>
+        <p>Your store runs on WooCommerce, on its own hosting, on its own domain, with its own Stripe account for payments. Deploys ship through GitHub Actions, DNS and inbound mail run through Cloudflare, and transactional email runs through SendGrid — the same tools a well-run engineering team would choose on their own, wired together and operated for you.</p>
+        <p class="quiet">Shipping is self-fulfill: you buy and print your own labels, and the platform configures accurate checkout-time rates and bridges tracking back into the order. Nothing about your fulfillment process is locked behind Aunshin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof" style="padding-top:8px;">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Built for a real business</span>
+        <p class="big" style="margin-top:14px;">Cool Air runs its wholesale side on Aunshin Commerce.</p>
+      </div>
+      <div>
+        <p>Cool Air, an industrial air-compressor distributor, uses the platform's B2B layer for its trade customers: a self-service signup, tax-exemption certificate upload with admin approval, and a saved reorder list for the parts a shop buys again and again.</p>
+        <p class="quiet">It's one storefront among several running on the platform today — proof the B2B layer isn't a slide, it's shipped and in use.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What it costs</span></div>
+      <h2 style="max-width:26ch;font-size:clamp(1.8rem,3.6vw,2.6rem);">A flat monthly, a one-time setup, and more of a person as your store grows.</h2>
+      <p class="lead" style="margin-top:14px;">Three tiers, priced by the size of your store. The platform is the same underneath — what changes is how much of the day-to-day comes with a named person attached, not just an automated check.</p>
+      <div class="pricing">
+        <div class="ptier">
+          <div class="pname">Foundation</div>
+          <div class="pband">$30K–100K/yr &middot; single storefront</div>
+          <div class="pprice"><span class="amt">$349</span><span class="per">/mo</span></div>
+          <div class="psetup">+ <b>$4,500</b> one-time setup</div>
+          <ul class="pfeat">
+            <li>Full platform: provisioning, verified deploys, health monitoring, built-in tax/checkout/shipping</li>
+            <li>Alerts route to a person when something needs attention</li>
+            <li>Self-serve — you make catalog and content changes yourself</li>
+          </ul>
+        </div>
+        <div class="ptier feat">
+          <span class="pflag">Where most stores start</span>
+          <div class="pname">Growth</div>
+          <div class="pband">$100K–500K/yr &middot; growing catalog</div>
+          <div class="pprice"><span class="amt">$649</span><span class="per">/mo</span></div>
+          <div class="psetup">+ <b>$8,500</b> one-time setup</div>
+          <ul class="pfeat">
+            <li>Everything in Foundation</li>
+            <li>Hands-on launch: a person walks the catalog, tax, and shipping setup with you</li>
+            <li>Self-service B2B trade accounts, if you sell wholesale</li>
+          </ul>
+        </div>
+        <div class="ptier">
+          <div class="pname">Sovereign</div>
+          <div class="pband">$500K–2M/yr &middot; multi-line</div>
+          <div class="pprice"><span class="amt">$1,149</span><span class="per">/mo</span></div>
+          <div class="psetup">+ <b>$14,500</b> one-time setup</div>
+          <ul class="pfeat">
+            <li>Everything in Growth</li>
+            <li>A named contact for your account, not a support queue</li>
+            <li>Priority attention when a health check flags something live</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="pterms">
+        <li><b>Never a cut of your sales.</b> The monthly is the monthly — a good month is yours.</li>
+        <li><b>Your store, not a rental.</b> Real WooCommerce, your own domain and Stripe account.</li>
+        <li><b>Annual prepay saves 12%.</b> Same tiers, paid yearly instead of monthly.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="twilight" id="trust" style="padding-top:8px;">
+    <div class="wrap">
+      <span class="eyebrow">Trust &amp; operational safety</span>
+      <h2 style="color:var(--peach-light);max-width:24ch;margin-top:12px;font-size:clamp(1.8rem,3.6vw,2.6rem);">A store is how you get paid. We treat it that way.</h2>
+      <p class="lead" style="margin-top:16px;">Downtime on a storefront isn't an inconvenience — it's lost revenue. The operational rules exist because of that, not as a marketing checklist.</p>
+      <div class="trust">
+        <div class="item">
+          <h3>Deploys fail safe</h3>
+          <p>A deploy that targets something the platform doesn't recognize refuses to run rather than guess — no silent partial deploy to a live store.</p>
+        </div>
+        <div class="item">
+          <h3>WordPress core updates are deliberate</h3>
+          <p>Core updates are tested and applied on our schedule, not auto-applied unattended — a store never goes down from an update nobody watched happen.</p>
+        </div>
+        <div class="item">
+          <h3>Alerts before customers notice</h3>
+          <p>Day-one monitoring watches plugin state, database connectivity, disk, cache, and email — and pages a person the moment something needs attention.</p>
+        </div>
+        <div class="item">
+          <h3>Self-fulfill, always</h3>
+          <p>We never touch your inventory or your shipments. You fulfill your own orders; the platform only makes checkout and rates correct.</p>
+        </div>
+        <div class="item">
+          <h3>Least-privilege by tenant</h3>
+          <p>Every store's credentials, secrets, and payment keys are scoped to that store alone — one tenant's access never reaches another's.</p>
+        </div>
+        <div class="item">
+          <h3>A person on the other end</h3>
+          <p>Health-check failures page a real person, not just a dashboard — and on Growth and Sovereign, that person is one you already know by name.</p>
+        </div>
+        <div class="item">
+          <h3>The marketing is the promise</h3>
+          <p>Every claim on this page is checked against the actual code before it's published — a capability is here because we shipped it, not because we plan to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section id="access" style="text-align:center;">
+    <div class="wrap">
+      <span class="mark mark--glow" aria-hidden="true" style="width:46px;height:46px;display:inline-block;margin-bottom:22px;"></span>
+      <h2 style="max-width:24ch;margin:0 auto 16px;font-size:clamp(1.8rem,3.6vw,2.6rem);">Aunshin Commerce is onboarding its first storefronts.</h2>
+      <p class="lead" style="margin:0 auto 26px;max-width:52ch;color:var(--quiet);">If you're running a store on a patchwork of plugins — or opening a wholesale side of your business — reach out. We're taking early-access storefronts now.</p>
+      <a class="cta" href="mailto:info@aunshin.com?subject=Aunshin%20Commerce%20early%20access" style="display:inline-block;text-decoration:none;font-weight:600;color:var(--twilight);background:var(--sodium);border:1px solid var(--sodium);padding:13px 26px;border-radius:2px;">info@aunshin.com</a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
+    <div class="foot-top">
+      <span class="mark"></span>
+      <span class="name">AUNSHIN</span>
+    </div>
+    <p class="note">Aunshin Commerce is a multi-tenant e-commerce platform: provisioning, verified deploys, standing health monitoring, and self-service B2B accounts for stores that would otherwise be stitched together from separate plugins. Three flat-rate tiers, from $349/mo. A product in active development.</p>
     <div class="foot-links">
-      <a href="/phone/">Aunshin Phone</a>
+      <a href="/">Aunshin</a>
       <a href="/books/">Aunshin Books</a>
+      <a href="/phone/">Aunshin Phone</a>
       <a href="/privacy/">Privacy Policy</a>
       <a href="mailto:info@aunshin.com">Contact</a>
     </div>
